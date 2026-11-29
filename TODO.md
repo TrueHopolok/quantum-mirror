@@ -1,9 +1,5 @@
 ## TODO:
 
-- Add input scheme selection instead of all inputs at once
-  - Classic Scheme: Arrows to move, Z, X, (H/C), Space
-  - Modern Scheme: WASD to move, J, J, H, Space
-
 - Add tutorials
 
 ## ART:
