@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bkhgdwnew3pi5" path="res://scenes/player/quantum_state/quatum_state.gd" id="4_5tbav"]
 [ext_resource type="PackedScene" uid="uid://dejx2tunb02qr" path="res://scenes/power_users/door/door.tscn" id="4_8o2bu"]
 [ext_resource type="PackedScene" uid="uid://7g3swqndfeuf" path="res://scenes/power_sources/lever/lever.tscn" id="5_yhfed"]
+[ext_resource type="PackedScene" uid="uid://cybyae6pwdqgs" path="res://scenes/hint/hint.tscn" id="6_nlpxt"]
 
 [sub_resource type="Resource" id="Resource_yhfed"]
 script = ExtResource("4_5tbav")
@@ -129,6 +130,12 @@ powered = true
 [node name="Gate3" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="23" unique_id=1987327424 instance=ExtResource("3_we538")]
 position = Vector2(136, 76)
 
+[node name="HintRestart" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="24" unique_id=1207620062 instance=ExtResource("6_nlpxt")]
+position = Vector2(544, 100)
+
+[node name="Label" parent="Objects/HintRestart/HintBox" parent_id_path=PackedInt32Array(1207620062, 1992236620) index="0" unique_id=1256652951]
+text = "Press R to restart "
+
 [node name="Player" parent="." index="3" unique_id=1516222024]
 _starting_state = SubResource("Resource_yhfed")
 
@@ -153,6 +160,8 @@ position = Vector2(-368, 133)
 text = "[center]-- Level 2 --[br]Shocking[/center]
 "
 
+[editable path="Objects/HintRestart"]
+[editable path="Objects/HintRestart/Interactable"]
 [editable path="Player"]
 [editable path="Player/Upper/UpperSpawn"]
 [editable path="Player/Upper/UpperPchar"]

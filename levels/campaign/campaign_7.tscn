@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cbb8wv7ns37rn" path="res://scenes/power_users/electricity/electricity.tscn" id="4_qy7y1"]
 [ext_resource type="PackedScene" uid="uid://cs7k41vjpbo6h" path="res://scenes/power_sources/plate/plate.tscn" id="5_ceknr"]
 [ext_resource type="PackedScene" uid="uid://7g3swqndfeuf" path="res://scenes/power_sources/lever/lever.tscn" id="7_t388k"]
+[ext_resource type="PackedScene" uid="uid://cybyae6pwdqgs" path="res://scenes/hint/hint.tscn" id="8_t388k"]
 
 [sub_resource type="Resource" id="Resource_1a0hj"]
 script = ExtResource("2_mfahd")
@@ -150,11 +151,43 @@ position = Vector2(88, 284)
 [node name="Electricity7" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="30" unique_id=1865047840 instance=ExtResource("4_qy7y1")]
 position = Vector2(88, 348)
 
+[node name="HintZgate" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="31" unique_id=1207620062 instance=ExtResource("8_t388k")]
+position = Vector2(480, 212)
+scale = Vector2(1, -1)
+
+[node name="HintBox" parent="Objects/HintZgate" index="2" unique_id=1992236620]
+offset_top = -8.0
+offset_bottom = 32.0
+scale = Vector2(1, -1)
+
+[node name="Label" parent="Objects/HintZgate/HintBox" index="0" unique_id=1256652951]
+text = "This is Z-gate
+Z to use it
+You must be in 
+superposition to use it"
+
+[node name="HintCompletion" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="32" unique_id=1443880958 instance=ExtResource("8_t388k")]
+position = Vector2(144, 212)
+scale = Vector2(1, -1)
+
+[node name="Sprite" parent="Objects/HintCompletion" index="1" unique_id=552816830]
+frame = 1
+
+[node name="HintBox" parent="Objects/HintCompletion" index="2" unique_id=1992236620]
+offset_top = -8.0
+offset_bottom = 24.0
+scale = Vector2(1, -1)
+
+[node name="Label" parent="Objects/HintCompletion/HintBox" index="0" unique_id=1256652951]
+text = "There is alternative
+solution if you are not
+good with parkour"
+
 [node name="Player" parent="." index="3" unique_id=1516222024]
 _starting_state = SubResource("Resource_1a0hj")
 
 [node name="Upper" parent="Player" index="0" unique_id=205619998]
-position = Vector2(192, -128)
+position = Vector2(184, -128)
 
 [node name="Lower" parent="Player" index="1" unique_id=2098240698]
 position = Vector2(-248, 208)
@@ -174,6 +207,10 @@ position = Vector2(240, 216)
 text = "[center]-- Level 7 --[br]Alternative[/center]
 "
 
+[editable path="Objects/HintZgate"]
+[editable path="Objects/HintZgate/Interactable"]
+[editable path="Objects/HintCompletion"]
+[editable path="Objects/HintCompletion/Interactable"]
 [editable path="Player"]
 [editable path="Player/Upper/UpperSpawn"]
 [editable path="Player/Upper/UpperPchar"]

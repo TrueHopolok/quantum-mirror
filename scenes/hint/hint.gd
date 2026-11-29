@@ -1,8 +1,7 @@
 extends Node2D
 
-var _shown: bool = false
-
 @onready var _interactable: Interactable = %Interactable
+@onready var _hint_box: ColorRect = %HintBox
 
 
 func _ready() -> void:
@@ -17,8 +16,8 @@ func _physics_process(_delta: float) -> void:
 			found = true
 			break
 	if !found:
-		_shown = false
+		_hint_box.visible = false
 
 
 func _on_interacted() -> void:
-	_shown = !_shown
+	_hint_box.visible = !_hint_box.visible

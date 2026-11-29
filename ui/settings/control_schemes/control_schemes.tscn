@@ -79,7 +79,10 @@ text = "Arrows to move and use clock
 SPACE to interact
 Z for Z-gate
 X for X-gate
-H/C for H-gate"
+H/C for H-gate
+---
+R to restart
+ECS or P to pause"
 script = ExtResource("2_vxgta")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
 
@@ -104,6 +107,9 @@ text = "WASD to move and use clock
 SPACE to interact
 J for X-gate (if not in superpos)
 J for Z-gate (if in superpos)
-H for H-gate"
+H for H-gate
+---
+R to restart
+ECS or P to pause"
 script = ExtResource("2_vxgta")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"

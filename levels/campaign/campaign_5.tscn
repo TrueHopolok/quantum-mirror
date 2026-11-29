@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dejx2tunb02qr" path="res://scenes/power_users/door/door.tscn" id="4_uhjrs"]
 [ext_resource type="PackedScene" uid="uid://7g3swqndfeuf" path="res://scenes/power_sources/lever/lever.tscn" id="5_daoju"]
 [ext_resource type="PackedScene" uid="uid://cbb8wv7ns37rn" path="res://scenes/power_users/electricity/electricity.tscn" id="6_pn5v5"]
+[ext_resource type="PackedScene" uid="uid://cybyae6pwdqgs" path="res://scenes/hint/hint.tscn" id="7_grmxi"]
 
 [sub_resource type="Resource" id="Resource_ykb4e"]
 script = ExtResource("2_ry7oq")
@@ -84,6 +85,22 @@ position = Vector2(504, 28)
 [node name="Electricity6" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="17" unique_id=1449835795 instance=ExtResource("6_pn5v5")]
 position = Vector2(504, 44)
 
+[node name="HintCompletion" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="18" unique_id=1207620062 instance=ExtResource("7_grmxi")]
+position = Vector2(240, 68)
+
+[node name="Sprite" parent="Objects/HintCompletion" index="1" unique_id=552816830]
+frame = 1
+
+[node name="HintBox" parent="Objects/HintCompletion" index="2" unique_id=1992236620]
+offset_top = -64.0
+
+[node name="Label" parent="Objects/HintCompletion/HintBox" index="0" unique_id=1256652951]
+text = "Hint for this level:
+Do you know what is
+OBSERVER EFFECT
+Also ↓ to show clock
+"
+
 [node name="Player" parent="." index="3" unique_id=1516222024]
 _starting_state = SubResource("Resource_ykb4e")
 h_gate_infinite = true
@@ -109,6 +126,8 @@ position = Vector2(240, 216)
 text = "[center]-- Level 5 --[br]Observed[/center]
 "
 
+[editable path="Objects/HintCompletion"]
+[editable path="Objects/HintCompletion/Interactable"]
 [editable path="Player"]
 [editable path="Player/Upper/UpperSpawn"]
 [editable path="Player/Upper/UpperPchar"]

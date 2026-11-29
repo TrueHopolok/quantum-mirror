@@ -7,16 +7,70 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ly5m"]
 radius = 16.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pixl"]
+atlas = ExtResource("2_8ly5m")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsrf0"]
+atlas = ExtResource("2_8ly5m")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_of532"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pixl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsrf0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5pixl"]
+font_size = 4
+
 [node name="Hint" type="Node2D" unique_id=1207620062]
 script = ExtResource("1_2o6l7")
 
 [node name="Interactable" parent="." unique_id=1275449058 instance=ExtResource("1_bpwdl")]
 unique_name_in_owner = true
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" parent="Interactable" index="0" unique_id=1561471126]
 shape = SubResource("CircleShape2D_8ly5m")
+metadata/_edit_lock_ = true
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1224442642]
-texture = ExtResource("2_8ly5m")
+[node name="InteractHint" parent="Interactable" index="1" unique_id=1842073644]
+metadata/_edit_lock_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=552816830]
+sprite_frames = SubResource("SpriteFrames_of532")
+metadata/_edit_lock_ = true
+
+[node name="HintBox" type="ColorRect" parent="." unique_id=1992236620]
+unique_name_in_owner = true
+anchors_preset = -1
+offset_left = -32.0
+offset_top = -40.0
+offset_right = 32.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="Label" type="Label" parent="HintBox" unique_id=1256652951]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_5pixl")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
 
 [editable path="Interactable"]

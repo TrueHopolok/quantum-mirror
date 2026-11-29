@@ -1,10 +1,8 @@
-## TODO:
+## SFX & MUSIC:
 
-- Add tutorials
+Would be great btw to add sfx and music
 
 ## ART:
-
-- Hints
 
 - Add indicators to using gates
 
@@ -15,10 +13,6 @@
   - Normal electricity sprite
   - BG objects
   - Shaders and Lighting
-
-## SFX & MUSIC:
-
-After levels and hints are finished, since in theory no sounds games are fine
 
 ## MECHIANCS 2.0:
 
