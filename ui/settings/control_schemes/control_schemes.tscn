@@ -3,12 +3,17 @@
 [ext_resource type="Script" uid="uid://q4xqlgccg624" path="res://ui/settings/control_schemes/control_schemes.gd" id="1_2mywt"]
 [ext_resource type="Script" uid="uid://2htt7bkeytt7" path="res://ui/better_button/better_button.gd" id="2_vxgta"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_of532"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2mywt"]
+font_size = 8
+font_color = Color(0.5890956, 0.5890956, 0.5890956, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_ft80s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yjo0j"]
 
 [node name="ControlSchemes" type="Control" unique_id=933147643]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,22 +29,48 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.7058824)
+color = Color(0, 0, 0, 0.8627451)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=386462121]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=588536138]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1722903720]
+layout_mode = 2
+text = "Select Input Control Scheme"
+label_settings = SubResource("LabelSettings_of532")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="VBoxContainer" unique_id=1357859252]
+layout_mode = 2
+text = "Scheme can be changed later in the settings"
+label_settings = SubResource("LabelSettings_2mywt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=386462121]
+layout_mode = 2
+size_flags_vertical = 3
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1185981799]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1185981799]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ClassicScheme" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1435177925]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1542001652]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Classic"
+label_settings = SubResource("LabelSettings_ft80s")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ClassicScheme" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1435177925]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -52,18 +83,19 @@ H/C for H-gate"
 script = ExtResource("2_vxgta")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
 
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1542001652]
-layout_mode = 2
-text = "Classic Control Scheme"
-label_settings = SubResource("LabelSettings_ft80s")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1832464854]
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1832464854]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="AdvancedScheme" type="Button" parent="HBoxContainer/VBoxContainer2" unique_id=10756322]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1727526489]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Advanced"
+label_settings = SubResource("LabelSettings_yjo0j")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AdvancedScheme" type="Button" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=10756322]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -75,10 +107,3 @@ J for Z-gate (if in superpos)
 H for H-gate"
 script = ExtResource("2_vxgta")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
-
-[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1727526489]
-layout_mode = 2
-text = "Advanced Control Scheme"
-label_settings = SubResource("LabelSettings_yjo0j")
-horizontal_alignment = 1
-vertical_alignment = 1
