@@ -14,9 +14,12 @@ signal interacted
 const INPUT_INTERACT: StringName = &"interact"
 
 @export var single_use: bool = false
+@export var enable_hint: bool = false
 
 var _available: bool = false
 var _used: bool = false
+
+@onready var _interaction_hint: AnimatedSprite2D = %InteractHint
 
 
 func _physics_process(_delta: float) -> void:
@@ -32,6 +35,10 @@ func _physics_process(_delta: float) -> void:
 
 	if new_value != _available:
 		_available = new_value
+		_interaction_hint.visible = new_value && enable_hint
+		if _interaction_hint.visible:
+			_interaction_hint.frame_progress = 0
+			_interaction_hint.frame = 0
 		hint_toggled.emit(new_value)
 
 

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cybyae6pwdqgs"]
+
+[ext_resource type="Script" uid="uid://dmicoit400hec" path="res://scenes/hint/hint.gd" id="1_2o6l7"]
+[ext_resource type="PackedScene" uid="uid://dofmuja2jqgfk" path="res://scenes/interactables/interactable.tscn" id="1_bpwdl"]
+[ext_resource type="Texture2D" uid="uid://ocgbw1plbxlw" path="res://assets/art/hint/hint.png" id="2_8ly5m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ly5m"]
+radius = 16.0
+
+[node name="Hint" type="Node2D" unique_id=1207620062]
+script = ExtResource("1_2o6l7")
+
+[node name="Interactable" parent="." unique_id=1275449058 instance=ExtResource("1_bpwdl")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" parent="Interactable" index="0" unique_id=1561471126]
+shape = SubResource("CircleShape2D_8ly5m")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1224442642]
+texture = ExtResource("2_8ly5m")
+
+[editable path="Interactable"]

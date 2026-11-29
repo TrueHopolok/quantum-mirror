@@ -119,9 +119,11 @@ script = null
 
 [node name="Lever" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="21" unique_id=395547070 instance=ExtResource("5_yhfed")]
 position = Vector2(320, 68)
+_enable_hint = true
 
 [node name="Lever2" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="22" unique_id=579082747 instance=ExtResource("5_yhfed")]
 position = Vector2(104, 68)
+_enable_hint = true
 powered = true
 
 [node name="Gate3" parent="Objects" parent_id_path=PackedInt32Array(1690140828) index="23" unique_id=1987327424 instance=ExtResource("3_we538")]

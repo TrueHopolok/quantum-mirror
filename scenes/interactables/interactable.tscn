@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://dofmuja2jqgfk"]
 
 [ext_resource type="Script" uid="uid://dndj0yeibpyd2" path="res://scenes/interactables/interactable.gd" id="1_g88tj"]
+[ext_resource type="Texture2D" uid="uid://c5owjv80yu2rr" path="res://assets/art/hint/space.png" id="2_ikuv3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coesa"]
+atlas = ExtResource("2_ikuv3")
+region = Rect2(0, 0, 21, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dajeq"]
+atlas = ExtResource("2_ikuv3")
+region = Rect2(21, 0, 21, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ikuv3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coesa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dajeq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
 
 [node name="Interactable" type="Area2D" unique_id=1275449058]
 collision_layer = 0
@@ -9,3 +32,10 @@ monitorable = false
 script = ExtResource("1_g88tj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1561471126]
+
+[node name="InteractHint" type="AnimatedSprite2D" parent="." unique_id=1842073644]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_ikuv3")
+autoplay = "default"
