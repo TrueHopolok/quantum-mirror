@@ -75,6 +75,7 @@ script = ExtResource("3_2gx4h")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
 
 [node name="AudioSettings" parent="VBoxContainer" unique_id=560887263 instance=ExtResource("1_57ky2")]
+visible = false
 layout_mode = 2
 alignment = 1
 

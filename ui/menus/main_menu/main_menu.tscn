@@ -7,9 +7,11 @@
 [ext_resource type="Script" uid="uid://c3kdhco0ibbsu" path="res://ui/menus/main_menu/reset_button.gd" id="4_txwgg"]
 [ext_resource type="Script" uid="uid://cvah0thg6gaj1" path="res://ui/menus/main_menu/reset_dialog.gd" id="5_j3h1s"]
 [ext_resource type="Script" uid="uid://sjh5mgxlqh08" path="res://ui/menus/main_menu/version_label.gd" id="6_igis3"]
+[ext_resource type="Script" uid="uid://dvqd0qmnsgpdb" path="res://ui/menus/main_menu/change_control_scheme.gd" id="7_30wi2"]
 [ext_resource type="Script" uid="uid://bphx6ff0hrrhx" path="res://ui/menus/main_menu/level_button.gd" id="7_m57jf"]
 [ext_resource type="PackedScene" uid="uid://i0n7cjiw24yl" path="res://ui/settings/audio_settings/audio_settings.tscn" id="7_tn877"]
 [ext_resource type="Script" uid="uid://5alnfe7qf1y3" path="res://ui/menus/main_menu/unlock_all.gd" id="7_uni0y"]
+[ext_resource type="PackedScene" uid="uid://86ecxqcbv0gg" path="res://ui/settings/control_schemes/control_schemes.tscn" id="11_tn877"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tn877"]
 font_size = 32
@@ -134,7 +136,7 @@ text = "Settings"
 script = ExtResource("3_gpubi")
 _parent_menu = NodePath("..")
 _target_menu = NodePath("../../SettingsMenu")
-_first_focus = NodePath("../../SettingsMenu/AudioSettings/GeneralContainer/GeneralSlider")
+_first_focus = NodePath("../../SettingsMenu/ChangeControlScheme")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
 
 [node name="ExitButton" type="Button" parent="MVPMenu/MainMenu" unique_id=1714792241]
@@ -242,17 +244,16 @@ text = "Settings:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AudioSettings" parent="MVPMenu/SettingsMenu" unique_id=96941542 instance=ExtResource("7_tn877")]
+[node name="ChangeControlScheme" type="Button" parent="MVPMenu/SettingsMenu" unique_id=1447256963]
 layout_mode = 2
-
-[node name="GeneralSlider" parent="MVPMenu/SettingsMenu/AudioSettings/GeneralContainer" parent_id_path=PackedInt32Array(96941542, 1320508822) index="1" unique_id=1664349071]
-focus_neighbor_top = NodePath("../../../MainMenuButton")
-
-[node name="UnlockAll" type="Button" parent="MVPMenu/SettingsMenu" unique_id=1479820606]
-layout_mode = 2
-text = "Unlock all"
-script = ExtResource("7_uni0y")
+focus_neighbor_top = NodePath("../MainMenuButton")
+text = "Change Control Scheme"
+script = ExtResource("7_30wi2")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
+
+[node name="AudioSettings" parent="MVPMenu/SettingsMenu" unique_id=96941542 instance=ExtResource("7_tn877")]
+visible = false
+layout_mode = 2
 
 [node name="ResetButton" type="Button" parent="MVPMenu/SettingsMenu" unique_id=266406353]
 layout_mode = 2
@@ -274,9 +275,15 @@ This action is irreversible."
 cancel_button_text = " Cancel "
 script = ExtResource("5_j3h1s")
 
+[node name="UnlockAll" type="Button" parent="MVPMenu/SettingsMenu" unique_id=1479820606]
+layout_mode = 2
+text = "Unlock all"
+script = ExtResource("7_uni0y")
+metadata/_custom_type_script = "uid://2htt7bkeytt7"
+
 [node name="MainMenuButton" type="Button" parent="MVPMenu/SettingsMenu" unique_id=522636936 node_paths=PackedStringArray("_parent_menu", "_target_menu", "_first_focus")]
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../AudioSettings/GeneralContainer/GeneralSlider")
+focus_neighbor_bottom = NodePath("../ChangeControlScheme")
 text = "Back"
 script = ExtResource("3_gpubi")
 _parent_menu = NodePath("..")
@@ -297,19 +304,8 @@ bbcode_enabled = true
 text = "[b]v[/b] 1.0.0"
 script = ExtResource("6_igis3")
 
-[node name="ControlsLabel" type="RichTextLabel" parent="." unique_id=108001597]
-layout_mode = 0
-offset_left = 368.0
-offset_top = 88.0
-offset_right = 560.0
-offset_bottom = 224.0
-focus_mode = 0
-bbcode_enabled = true
-text = "[center]-- Controls --[/center]
-Move: [right][W, A, D] or [Arrows][/right]
-Gate: [right][X, Z, H] or [Z, X, C] or [J, H][/right]
-Show clock: [right][S] or [K][/right]
-Restart: [right][R][/right]"
-vertical_alignment = 1
+[node name="ControlSchemes" parent="." unique_id=933147643 instance=ExtResource("11_tn877")]
+unique_name_in_owner = true
+layout_mode = 1
 
 [editable path="MVPMenu/SettingsMenu/AudioSettings"]
