@@ -2,4 +2,4 @@ extends BetterButton
 
 
 func _on_press() -> void:
-	get_tree().free()
+	get_tree().quit()
