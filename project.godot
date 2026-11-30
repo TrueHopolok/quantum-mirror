@@ -31,6 +31,7 @@ buses/default_bus_layout="uid://dlptv1a5o3dwc"
 Transition="*res://ui/transition/transition.tscn"
 SettingsCfg="*res://ui/settings/settings_cfg.gd"
 Persistence="*uid://cxsrp3xinbvkf"
+MusicPlayer="*uid://c6umvkfo5f7m3"
 
 [debug]
 

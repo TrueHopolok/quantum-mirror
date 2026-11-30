@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c6umvkfo5f7m3"]
+
+[ext_resource type="AudioStream" uid="uid://e5j86inn27qf" path="res://assets/audio/music/space-junk.wav" id="1_38sxc"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" unique_id=107724870]
+stream = ExtResource("1_38sxc")
+volume_db = -25.0
+autoplay = true
+bus = &"Music"

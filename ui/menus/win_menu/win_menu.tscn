@@ -86,13 +86,14 @@ justification_flags = 162
 
 [node name="SFX2" type="Label" parent="." unique_id=483995397]
 layout_mode = 0
-offset_top = 192.0
+offset_top = 208.0
 offset_right = 256.0
-offset_bottom = 224.0
-text = "Copy right free Music from ..."
+offset_bottom = 240.0
+text = "OST - Space Junk
+"
 label_settings = SubResource("LabelSettings_0w0cb")
 horizontal_alignment = 1
-vertical_alignment = 1
+vertical_alignment = 2
 justification_flags = 162
 
 [node name="MadeWith" type="Label" parent="." unique_id=147923517]
