@@ -19,8 +19,10 @@ config/description="Quantum Mirror - 2d side view puzzle platformer with quantum
 config/version="1.0.0"
 run/main_scene="uid://dh808cqj70n3l"
 config/features=PackedStringArray("4.7", "Forward Plus")
-boot_splash/bg_color=Color(0, 0, 0, 1)
-config/icon="uid://ptd0sa7mmdpi"
+boot_splash/bg_color=Color(0.21568628, 0.14117648, 0.24313726, 1)
+boot_splash/use_filter=false
+boot_splash/image="uid://ctf8d2v2gv8gy"
+config/icon="uid://ctf8d2v2gv8gy"
 
 [audio]
 

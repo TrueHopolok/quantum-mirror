@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://c6umvkfo5f7m3"]
 
 [ext_resource type="AudioStream" uid="uid://e5j86inn27qf" path="res://assets/audio/music/space-junk.wav" id="1_38sxc"]
+[ext_resource type="Script" uid="uid://bqngjrtvy1hi0" path="res://scenes/music_player/music_player.gd" id="2_bldo0"]
 
 [node name="MusicPlayer" type="AudioStreamPlayer" unique_id=107724870]
+process_mode = 3
 stream = ExtResource("1_38sxc")
 volume_db = -25.0
-autoplay = true
 bus = &"Music"
+script = ExtResource("2_bldo0")
+
+[node name="StartUpTimer" type="Timer" parent="." unique_id=1717180494]
+wait_time = 0.25
+one_shot = true
+autostart = true
