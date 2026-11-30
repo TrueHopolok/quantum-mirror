@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dsjug037amh7x"
+path="res://.godot/imported/dragon-studio-button-press-382713 - segment 1.mp3-d2789abb2864bc09f996c3f6152c9023.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dragon-studio-button-press-382713 - segment 1.mp3"
+dest_files=["res://.godot/imported/dragon-studio-button-press-382713 - segment 1.mp3-d2789abb2864bc09f996c3f6152c9023.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

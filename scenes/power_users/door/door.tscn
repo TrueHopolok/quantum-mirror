@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddugguucgjpx6" path="res://scenes/power_users/door/door.gd" id="1_nyr28"]
 [ext_resource type="Texture2D" uid="uid://b5fv1avn8nm28" path="res://assets/art/door/door.png" id="2_8jioh"]
+[ext_resource type="AudioStream" uid="uid://wifr47ias2u4" path="res://assets/audio/sfx/universfield-door-slam-229310_8ICgp4nW.mp3" id="3_a8pj8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_of532"]
 animations = [{
@@ -51,3 +52,10 @@ collision_mask = 0
 [node name="StaticCollider" type="CollisionShape2D" parent="StaticBody2D" unique_id=1769877937]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_of532")
+
+[node name="SlamSFX" type="AudioStreamPlayer" parent="." unique_id=1700604037]
+unique_name_in_owner = true
+stream = ExtResource("3_a8pj8")
+volume_db = -20.0
+max_polyphony = 3
+bus = &"SFX"

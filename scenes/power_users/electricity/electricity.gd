@@ -4,6 +4,7 @@ extends PowerUser
 @onready var _area: Area2D = %DetectionArea
 @onready var _collider: CollisionShape2D = %DetectionCollider
 @onready var _sprite: AnimatedSprite2D = %ElectricitySprite
+@onready var _sfx: AudioStreamPlayer = %ElectricitySFX
 
 
 func _ready() -> void:
@@ -11,6 +12,8 @@ func _ready() -> void:
 	_update_state(charge >= cost)
 	increased_charge.connect(_update_state)
 	decreased_charge.connect(_update_state)
+	_sfx.pitch_scale = randf_range(0.9, 1.1)
+	_sfx.finished.connect(func() -> void: _sfx.pitch_scale = randf_range(0.9, 1.1))
 
 
 func _update_state(electro_current: bool) -> void:
@@ -20,6 +23,8 @@ func _update_state(electro_current: bool) -> void:
 		_sprite.frame = randi_range(1, _sprite.sprite_frames.get_frame_count(&"default")) - 1
 	else:
 		_sprite.play(&"turnoff")
+	if _sfx.playing != electro_current:
+		_sfx.playing = electro_current
 
 
 func _physics_process(_delta: float) -> void:

@@ -2,7 +2,9 @@ class_name BetterButton
 extends Button
 
 # use load("sfx") to set some sfx as default
-@export var _press_sfx: AudioStream
+@export var _press_sfx: AudioStream = load(
+	&"res://assets/audio/sfx/skyscraper_seven-click-buttons-ui-menu-sounds-effects-button-2-203594.mp3"
+)
 
 
 func _ready() -> void:

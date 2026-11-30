@@ -252,7 +252,6 @@ script = ExtResource("7_30wi2")
 metadata/_custom_type_script = "uid://2htt7bkeytt7"
 
 [node name="AudioSettings" parent="MVPMenu/SettingsMenu" unique_id=96941542 instance=ExtResource("7_tn877")]
-visible = false
 layout_mode = 2
 
 [node name="ResetButton" type="Button" parent="MVPMenu/SettingsMenu" unique_id=266406353]
@@ -306,6 +305,7 @@ script = ExtResource("6_igis3")
 
 [node name="ControlSchemes" parent="." unique_id=933147643 instance=ExtResource("11_tn877")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [editable path="MVPMenu/SettingsMenu/AudioSettings"]

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://7u2hyqdnwylq" path="res://scenes/core/core.gd" id="1_ef3yq"]
 [ext_resource type="Texture2D" uid="uid://c71hj80doshmy" path="res://assets/art/bg/bg.png" id="2_5kgel"]
 [ext_resource type="Script" uid="uid://drcchytnicrjq" path="res://scenes/core/core_sprite.gd" id="3_jjme7"]
+[ext_resource type="AudioStream" uid="uid://4fs6l001or7w" path="res://assets/audio/sfx/freesound_community-black-hole-55468.mp3" id="5_pynni"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_of532"]
 size = Vector2(767.99994, 64.00001)
@@ -28,3 +29,9 @@ position = Vector2(0, 1.1920929e-06)
 scale = Vector2(0.08333334, 0.99999994)
 texture = ExtResource("2_5kgel")
 script = ExtResource("3_jjme7")
+
+[node name="CoreSFX" type="AudioStreamPlayer" parent="." unique_id=554313009]
+stream = ExtResource("5_pynni")
+volume_db = -20.0
+autoplay = true
+bus = &"SFX"

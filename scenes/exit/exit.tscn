@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ysd3qdvhp8q" path="res://scenes/exit/exit.gd" id="1_ymjir"]
 [ext_resource type="PackedScene" uid="uid://dobxml1lfripg" path="res://scenes/exit/exit_door/exit_door.tscn" id="2_wmb3t"]
+[ext_resource type="AudioStream" uid="uid://b0sqp4hs24vc1" path="res://assets/audio/sfx/dragon-studio-door-opening-454242.mp3" id="3_tv5rl"]
 
 [node name="Exit" type="Node2D" unique_id=2020743013]
 script = ExtResource("1_ymjir")
@@ -14,3 +15,9 @@ position = Vector2(0, -40)
 unique_name_in_owner = true
 position = Vector2(0, 40)
 scale = Vector2(1, -1)
+
+[node name="OpenSFX" type="AudioStreamPlayer" parent="." unique_id=1032186144]
+unique_name_in_owner = true
+stream = ExtResource("3_tv5rl")
+volume_db = -15.0
+bus = &"SFX"

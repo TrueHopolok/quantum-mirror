@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cb1rkku8x7g14" path="res://scenes/power_sources/plate/plate.gd" id="1_1vqw8"]
 [ext_resource type="Texture2D" uid="uid://c05fopetxkref" path="res://assets/art/plate/plate.png" id="2_7a1nq"]
+[ext_resource type="AudioStream" uid="uid://dsjug037amh7x" path="res://assets/audio/sfx/dragon-studio-button-press-382713 - segment 1.mp3" id="3_dvr4y"]
+[ext_resource type="AudioStream" uid="uid://dgonl5r48shfu" path="res://assets/audio/sfx/dragon-studio-button-press-382713 - segment 2.mp3" id="4_t3fgi"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vcar"]
 atlas = ExtResource("2_7a1nq")
@@ -46,3 +48,15 @@ monitorable = false
 [node name="DetectionCollider" type="CollisionShape2D" parent="DetectionArea" unique_id=1697505486]
 position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_of532")
+
+[node name="OnSFX" type="AudioStreamPlayer" parent="." unique_id=1723947661]
+unique_name_in_owner = true
+stream = ExtResource("3_dvr4y")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="OffSFX" type="AudioStreamPlayer" parent="." unique_id=182183829]
+unique_name_in_owner = true
+stream = ExtResource("4_t3fgi")
+volume_db = -10.0
+bus = &"SFX"

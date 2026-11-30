@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://om3tmka17v0a" path="res://scenes/player/pchar/pchar.gd" id="1_b0ynn"]
 [ext_resource type="SpriteFrames" uid="uid://bqgnd177e124e" path="res://scenes/player/pchar/regular_animation.tres" id="2_b0ynn"]
 [ext_resource type="Shader" uid="uid://cud2874kcuxly" path="res://scenes/player/pchar/outline.gdshader" id="2_wnf01"]
+[ext_resource type="AudioStream" uid="uid://dhkf7n382561t" path="res://assets/audio/sfx/jofae-swing-whoosh-110410.mp3" id="4_2x5gt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2x5gt"]
 shader = ExtResource("2_wnf01")
@@ -25,7 +26,7 @@ z_index = 1
 material = SubResource("ShaderMaterial_2x5gt")
 position = Vector2(1.7881393e-07, -3.2782555e-07)
 sprite_frames = ExtResource("2_b0ynn")
-animation = &"idle"
+animation = &"run"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1231837824]
@@ -33,3 +34,11 @@ unique_name_in_owner = true
 z_index = 1
 shape = SubResource("RectangleShape2D_xwedq")
 debug_color = Color(0, 1, 0.48235294, 0.41960785)
+
+[node name="JumpSFX" type="AudioStreamPlayer" parent="." unique_id=1841382727]
+unique_name_in_owner = true
+stream = ExtResource("4_2x5gt")
+volume_db = -20.0
+pitch_scale = 1.2
+max_polyphony = 3
+bus = &"SFX"

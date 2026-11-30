@@ -3,16 +3,18 @@ extends PowerUser
 
 const UPWARDS_MOVE: int = 30  # pixels
 const INIT_DELTA: int = 4  # pixels
-const OPEN_LENGTH: float = 0.25
+const OPEN_LENGTH: float = 0.2
 
 @export var _single_use: bool = false
 
 var _used: bool = false
+var _old_value: bool = false
 var _tween: Tween
 
 @onready var _collider: CollisionShape2D = %StaticCollider
 @onready var _sprite: AnimatedSprite2D = %DoorSprite
 @onready var _label: Label = %DoorLabel
+@onready var _slam_sfx: AudioStreamPlayer = %SlamSFX
 
 
 func _ready() -> void:
@@ -38,6 +40,9 @@ func _update_state(open: bool, skip_animation: bool = false) -> void:
 	else:
 		_tween = (get_tree().create_tween().set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT))
 		_tween.tween_property(_sprite, "position", new_pos, OPEN_LENGTH)
+		if _old_value != _used:
+			_slam_sfx.play()
+		_old_value = _used
 
 
 func reset_usage() -> void:

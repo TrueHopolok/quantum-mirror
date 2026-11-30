@@ -52,6 +52,13 @@ var state: QuantumState
 @onready var _lower_pchar: Pchar = %LowerPchar
 @onready var _upper_spawn: SpawnArea = %UpperSpawn
 @onready var _lower_spawn: SpawnArea = %LowerSpawn
+@onready var _x_gate_sfx: AudioStreamPlayer = %XGateSFX
+@onready var _z_gate_sfx: AudioStreamPlayer = %ZGateSFX
+@onready var _h_gate_sfx: AudioStreamPlayer = %HGateSFX
+@onready var _observed_sfx: AudioStreamPlayer = %ObservedSFX
+@onready var _death_sfx: AudioStreamPlayer = %DeathSFX
+@onready var _pickup_sfx: AudioStreamPlayer = %PickupSFX
+@onready var _error_sfx: AudioStreamPlayer = %ErrorSFX
 
 
 func _ready() -> void:
@@ -98,15 +105,18 @@ func _update_outline_shader() -> void:
 
 func handle_gate_x() -> void:
 	if !x_gate_infinite && x_gate_uses <= 0:
+		_error_sfx.play()
 		return
 
 	if !state.check_gate(QuantumState.Gate.X):
+		_error_sfx.play()
 		return
 
 	# From |1> to |0>
 	if state.inverse:
 		# X gate into the wall check
 		if _upper_spawn.has_overlapping_bodies():
+			_error_sfx.play()
 			return
 		_upper_pchar.enable_self(_lower_pchar)
 		_lower_pchar.disable_self(_swap_color)
@@ -115,32 +125,39 @@ func handle_gate_x() -> void:
 	else:
 		# X gate into the wall check
 		if _lower_spawn.has_overlapping_bodies():
+			_error_sfx.play()
 			return
 		_lower_pchar.enable_self(_upper_pchar)
 		_upper_pchar.disable_self(_swap_color)
 
 	x_gate_uses -= 1
+	_x_gate_sfx.play()
 	state.apply_gate(QuantumState.Gate.X)
 	_update_outline_shader()
 
 
 func handle_gate_z() -> void:
 	if !z_gate_infinite && z_gate_uses <= 0:
+		_error_sfx.play()
 		return
 
 	if !state.check_gate(QuantumState.Gate.Z):
+		_error_sfx.play()
 		return
 
 	z_gate_uses -= 1
+	_z_gate_sfx.play()
 	state.apply_gate(QuantumState.Gate.Z)
 	_update_outline_shader()
 
 
 func handle_gate_h() -> void:
 	if !h_gate_infinite && h_gate_uses <= 0:
+		_error_sfx.play()
 		return
 
 	if !state.check_gate(QuantumState.Gate.H):
+		_error_sfx.play()
 		return
 
 	if state.split:
@@ -156,16 +173,19 @@ func handle_gate_h() -> void:
 		# From |1> to |->
 		if state.inverse:
 			if _upper_spawn.has_overlapping_bodies():
+				_error_sfx.play()
 				return
 			_upper_pchar.enable_self(_lower_pchar)
 
 		# From |0> to |+>
 		else:
 			if _lower_spawn.has_overlapping_bodies():
+				_error_sfx.play()
 				return
 			_lower_pchar.enable_self(_upper_pchar)
 
 	h_gate_uses -= 1
+	_h_gate_sfx.play()
 	state.apply_gate(QuantumState.Gate.H)
 
 
@@ -189,6 +209,7 @@ func handle_observation() -> void:
 	else:
 		_lower_pchar.disable_self(_observed_color)
 
+	_observed_sfx.play()
 	_update_outline_shader()
 
 
@@ -205,6 +226,7 @@ func handle_death() -> void:
 		_lower_pchar.hide()
 		_upper_pchar.disable_self(_death_color)
 	process_mode = Node.PROCESS_MODE_DISABLED
+	_death_sfx.play()
 	Transition.reload_scene()
 
 
@@ -225,4 +247,5 @@ func collect_gate(op: QuantumState.Gate) -> void:
 			h_gate_uses += 1
 		_:
 			printerr("collected gate with corrupted value")
+	_pickup_sfx.play()
 	collected_gate.emit(op)

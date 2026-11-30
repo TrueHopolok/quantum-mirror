@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dofmuja2jqgfk" path="res://scenes/interactables/interactable.tscn" id="1_rexya"]
 [ext_resource type="Script" uid="uid://cq5ucocfmty5p" path="res://scenes/power_sources/lever/lever.gd" id="1_t7hrb"]
 [ext_resource type="Texture2D" uid="uid://ys205s4fln6n" path="res://assets/art/lever/lever.png" id="2_dehnw"]
+[ext_resource type="AudioStream" uid="uid://dwp353ptlu803" path="res://assets/audio/sfx/the-sound-designer-electtic-button-on-sound-a-fl-mastyer-edited-and-final-520904.mp3" id="4_fejmw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dehnw"]
 atlas = ExtResource("2_dehnw")
@@ -42,5 +43,12 @@ unique_name_in_owner = true
 
 [node name="CollisionShape2D" parent="Interactable" index="0" unique_id=1561471126]
 shape = SubResource("CapsuleShape2D_3qnke")
+
+[node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=1990453959]
+unique_name_in_owner = true
+stream = ExtResource("4_fejmw")
+volume_db = -20.0
+max_polyphony = 3
+bus = &"SFX"
 
 [editable path="Interactable"]

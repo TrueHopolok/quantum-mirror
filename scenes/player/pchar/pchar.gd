@@ -61,6 +61,7 @@ var _allow_jump_cutoff: bool = false  # NOTE: assumes that going up only possibl
 
 @onready var collider: CollisionShape2D = %CollisionShape2D
 @onready var sprite: AnimatedSprite2D = %PlayerSprite
+@onready var _jump_sfx: AudioStreamPlayer = %JumpSFX
 
 
 func _ready() -> void:
@@ -134,6 +135,7 @@ func _handle_vertical(delta: float) -> void:
 		_coyote_buffer_remaining = 0
 		_jump_buffer_remaining = 0
 
+		_jump_sfx.play()
 		velocity.y = up_direction.y * JUMP_FORCE
 		_allow_jump_cutoff = Input.is_action_pressed(INPUT_JUMP)
 		# If already is not pressing jump button

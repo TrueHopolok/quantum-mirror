@@ -13,6 +13,7 @@ enum ExitRequirement {
 
 @onready var _upper_door: ExitDoor = %UpperDoor
 @onready var _lower_door: ExitDoor = %LowerDoor
+@onready var _open_sfx: AudioStreamPlayer = %OpenSFX
 
 
 func _ready() -> void:
@@ -40,9 +41,12 @@ func _physics_process(_delta: float) -> void:
 		ExitRequirement.ONLY_LOW:
 			var player: Player = _lower_door.player_is_ready()
 			exiting = player != null && !player.state.split && player.state.inverse
-	if exiting:
+	if exiting && !_open_sfx.playing:
 		_upper_door.disable_collider()
 		_lower_door.disable_collider()
 		if _level_num > 0:
 			Persistence.submit(Persistence.ROW_COMPLETED, _level_num)
-		Transition.change_scene_path(_next_scene)
+		_open_sfx.play()
+		get_tree().create_timer(0.25).timeout.connect(
+			Transition.change_scene_path.bind(_next_scene)
+		)

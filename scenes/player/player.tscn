@@ -14,6 +14,13 @@
 [ext_resource type="Script" uid="uid://b8yysh1o0my2y" path="res://scenes/player/hud/state_sprite.gd" id="7_qek5x"]
 [ext_resource type="Texture2D" uid="uid://dqhyqu3x1u4d" path="res://assets/art/clock/nums.png" id="8_5gtgg"]
 [ext_resource type="Script" uid="uid://d4gr7w1n8il8l" path="res://scenes/player/hud/gate_sprite.gd" id="9_h17s1"]
+[ext_resource type="AudioStream" uid="uid://1t0hs0uj2e3r" path="res://assets/audio/sfx/biww-short-electric-561891.mp3" id="15_fcs02"]
+[ext_resource type="AudioStream" uid="uid://vyyxhl5c7hw3" path="res://assets/audio/sfx/biww-short-electric-zap-561890.mp3" id="15_kvlxm"]
+[ext_resource type="AudioStream" uid="uid://cp16b5xwbb6mb" path="res://assets/audio/sfx/olenchic-electric-155027.mp3" id="17_uf5tr"]
+[ext_resource type="AudioStream" uid="uid://cyfcfb4t2s7bk" path="res://assets/audio/sfx/sfxr_generated_observed.wav" id="18_uf5tr"]
+[ext_resource type="AudioStream" uid="uid://2ha70m5anbjg" path="res://assets/audio/sfx/sfxr_generated_death.wav" id="19_lgqa7"]
+[ext_resource type="AudioStream" uid="uid://cit314gare5k2" path="res://assets/audio/sfx/sfxr_generated_pickup.wav" id="20_8ydkj"]
+[ext_resource type="AudioStream" uid="uid://rhm81lvgn3v1" path="res://assets/audio/sfx/freesound_community-error-sound-39539.mp3" id="21_3j4b4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ax33"]
 atlas = ExtResource("2_gx1jg")
@@ -400,6 +407,53 @@ metadata/_edit_lock_ = true
 sprite_frames = SubResource("SpriteFrames_qv8nh")
 autoplay = "default"
 metadata/_edit_lock_ = true
+
+[node name="XGateSFX" type="AudioStreamPlayer" parent="." unique_id=560758033]
+unique_name_in_owner = true
+stream = ExtResource("15_kvlxm")
+volume_db = -20.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="ZGateSFX" type="AudioStreamPlayer" parent="." unique_id=2008740130]
+unique_name_in_owner = true
+stream = ExtResource("15_fcs02")
+volume_db = -20.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="HGateSFX" type="AudioStreamPlayer" parent="." unique_id=2084445355]
+unique_name_in_owner = true
+stream = ExtResource("17_uf5tr")
+volume_db = -20.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="ObservedSFX" type="AudioStreamPlayer" parent="." unique_id=567968703]
+unique_name_in_owner = true
+stream = ExtResource("18_uf5tr")
+volume_db = -15.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=2027874890]
+unique_name_in_owner = true
+stream = ExtResource("19_lgqa7")
+volume_db = -25.0
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="PickupSFX" type="AudioStreamPlayer" parent="." unique_id=350931922]
+unique_name_in_owner = true
+stream = ExtResource("20_8ydkj")
+volume_db = -15.0
+bus = &"SFX"
+
+[node name="ErrorSFX" type="AudioStreamPlayer" parent="." unique_id=978668112]
+unique_name_in_owner = true
+stream = ExtResource("21_3j4b4")
+volume_db = -10.0
+bus = &"SFX"
 
 [editable path="Upper/UpperSpawn"]
 [editable path="Upper/UpperPchar"]

@@ -3,6 +3,8 @@ extends PowerSource
 
 @onready var _detection_area: Area2D = %DetectionArea
 @onready var _sprite: AnimatedSprite2D = %PlateSprite
+@onready var _on_sfx: AudioStreamPlayer = %OnSFX
+@onready var _off_sfx: AudioStreamPlayer = %OffSFX
 
 
 func _physics_process(_delta: float) -> void:
@@ -13,4 +15,10 @@ func _physics_process(_delta: float) -> void:
 			break
 	if new_value != powered:
 		toggle_power()
+		if powered:
+			_on_sfx.play()
+			_off_sfx.stop()
+		else:
+			_on_sfx.stop()
+			_off_sfx.play()
 	_sprite.frame = 1 if powered else 0

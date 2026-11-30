@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bu5ylyhgsd04r" path="res://scenes/power_users/electricity/electricity.gd" id="1_eb78k"]
 [ext_resource type="Texture2D" uid="uid://cnmvrc3redqwx" path="res://assets/art/electricity/electricity.png" id="2_m3hhe"]
+[ext_resource type="AudioStream" uid="uid://by1hasq75hif8" path="res://assets/audio/sfx/freesound_community-electricity-sound-6066.mp3" id="3_bfie4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bfie4"]
 atlas = ExtResource("2_m3hhe")
@@ -80,3 +81,10 @@ unique_name_in_owner = true
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_of532")
 debug_color = Color(0.61777836, 0.53590983, 0, 0.41960785)
+
+[node name="ElectricitySFX" type="AudioStreamPlayer" parent="." unique_id=1202835804]
+unique_name_in_owner = true
+stream = ExtResource("3_bfie4")
+volume_db = -20.0
+autoplay = true
+bus = &"SFX"

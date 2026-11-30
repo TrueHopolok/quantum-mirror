@@ -8,6 +8,7 @@ extends PowerSource
 
 @onready var _interactable: Interactable = %Interactable
 @onready var _sprite: AnimatedSprite2D = %LeverSprite
+@onready var _interact_sfx: AudioStreamPlayer = %InteractSFX
 
 
 func _ready() -> void:
@@ -20,3 +21,4 @@ func _ready() -> void:
 func _on_interacted() -> void:
 	toggle_power()
 	_sprite.frame = 1 if powered else 0
+	_interact_sfx.play()

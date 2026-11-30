@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cav0jmryusucx" path="res://ui/menus/pause_menu/pause_menu.tscn" id="4_5mrsh"]
 [ext_resource type="PackedScene" uid="uid://dqudt7q0ha4d3" path="res://scenes/exit/exit.tscn" id="4_vnv7o"]
 [ext_resource type="Script" uid="uid://y0payekw83ho" path="res://levels/level_name.gd" id="5_safpt"]
+[ext_resource type="AudioStream" uid="uid://bvemevvtj0ho6" path="res://assets/audio/sfx/freesound-community-ticking-clock-1-27477_5J4TJwPJ.mp3" id="7_vnv7o"]
 
 [node name="Level" type="Node2D" unique_id=1143756053]
 metadata/_edit_lock_ = true
@@ -76,6 +77,12 @@ text = "[center]-- Level N --[br]Undefined[/center]
 "
 script = ExtResource("5_safpt")
 metadata/_edit_lock_ = true
+
+[node name="CameraRotateSFX" type="AudioStreamPlayer" parent="." unique_id=104755515 groups=["camera_rotate_sfx"]]
+stream = ExtResource("7_vnv7o")
+volume_db = -5.0
+max_polyphony = 3
+bus = &"SFX"
 
 [editable path="Player"]
 [editable path="Player/Upper/UpperSpawn"]
