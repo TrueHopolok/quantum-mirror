@@ -12,10 +12,11 @@ Would be great btw to add sfx and music
   - Split screen electic line (highest priority)
   - Normal electricity sprite
   - BG objects
-  - Shaders and Lighting
+  - Shaders and Lighting (mb Fish Eye)
 
 ## MECHIANCS 2.0:
 
+- Add coloring to buttons
 - Normal splitscreen (highest priority)
 - Not Xor logic (toggle like lever, opens one door but closes another)
 - Quantum Interference (gates activate periodically)

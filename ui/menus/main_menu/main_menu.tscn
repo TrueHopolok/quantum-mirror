@@ -308,4 +308,11 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
+[node name="ClassicScheme" parent="ControlSchemes/VBoxContainer/HBoxContainer/VBoxContainer" parent_id_path=PackedInt32Array(933147643, 1185981799) index="0" unique_id=1435177925 node_paths=PackedStringArray("_buttons_to_focus")]
+_buttons_to_focus = [NodePath("../../../../../MVPMenu/MainMenu/StartButton"), NodePath("../../../../../MVPMenu/SettingsMenu/ChangeControlScheme")]
+
+[node name="AdvancedScheme" parent="ControlSchemes/VBoxContainer/HBoxContainer/VBoxContainer2" parent_id_path=PackedInt32Array(933147643, 1832464854) index="0" unique_id=10756322 node_paths=PackedStringArray("_buttons_to_focus")]
+_buttons_to_focus = [NodePath("../../../../../MVPMenu/MainMenu/StartButton"), NodePath("../../../../../MVPMenu/SettingsMenu/ChangeControlScheme")]
+
 [editable path="MVPMenu/SettingsMenu/AudioSettings"]
+[editable path="ControlSchemes"]

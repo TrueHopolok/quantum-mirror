@@ -27,6 +27,7 @@ var _selected_advance: bool = false
 
 
 func _ready() -> void:
+	SettingsCfg.config.erase_section_key(CONTROLS_SECTION, USE_ADVANCE_FIELD)
 	visibility_changed.connect(_on_visibility_changed)
 	_classic_scheme_button.pressed.connect(_change_scheme.bind(false))
 	_advanced_scheme_button.pressed.connect(_change_scheme.bind(true))
