@@ -47,7 +47,7 @@ shape = SubResource("CapsuleShape2D_3qnke")
 [node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=1990453959]
 unique_name_in_owner = true
 stream = ExtResource("4_fejmw")
-volume_db = -20.0
+volume_db = -15.0
 max_polyphony = 3
 bus = &"SFX"
 

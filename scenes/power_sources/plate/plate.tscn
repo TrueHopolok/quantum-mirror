@@ -52,11 +52,11 @@ shape = SubResource("RectangleShape2D_of532")
 [node name="OnSFX" type="AudioStreamPlayer" parent="." unique_id=1723947661]
 unique_name_in_owner = true
 stream = ExtResource("3_dvr4y")
-volume_db = -10.0
+volume_db = -15.0
 bus = &"SFX"
 
 [node name="OffSFX" type="AudioStreamPlayer" parent="." unique_id=182183829]
 unique_name_in_owner = true
 stream = ExtResource("4_t3fgi")
-volume_db = -10.0
+volume_db = -15.0
 bus = &"SFX"

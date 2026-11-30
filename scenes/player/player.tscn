@@ -411,21 +411,21 @@ metadata/_edit_lock_ = true
 [node name="XGateSFX" type="AudioStreamPlayer" parent="." unique_id=560758033]
 unique_name_in_owner = true
 stream = ExtResource("15_kvlxm")
-volume_db = -20.0
+volume_db = -15.0
 max_polyphony = 3
 bus = &"SFX"
 
 [node name="ZGateSFX" type="AudioStreamPlayer" parent="." unique_id=2008740130]
 unique_name_in_owner = true
 stream = ExtResource("15_fcs02")
-volume_db = -20.0
+volume_db = -15.0
 max_polyphony = 3
 bus = &"SFX"
 
 [node name="HGateSFX" type="AudioStreamPlayer" parent="." unique_id=2084445355]
 unique_name_in_owner = true
 stream = ExtResource("17_uf5tr")
-volume_db = -20.0
+volume_db = -15.0
 max_polyphony = 3
 bus = &"SFX"
 
@@ -439,7 +439,7 @@ bus = &"SFX"
 [node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=2027874890]
 unique_name_in_owner = true
 stream = ExtResource("19_lgqa7")
-volume_db = -25.0
+volume_db = -20.0
 max_polyphony = 3
 bus = &"SFX"
 
